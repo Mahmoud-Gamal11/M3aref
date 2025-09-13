@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="Css/stylesLog.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-box">
+        <form id="loginForm" action="#">
+            
+            <input type="checkbox" id="input-check" class="input-check">
+            <label for="input-check" class="toggle">
+                <span class="text off"></span>
+                <span class="text on"></span>
+            </label>
+            
+            <h2>Login</h2>
+
+            <div class="input-box">
+                <i class="icon fas fa-user"></i>
+                <input type="text" id="username" required>
+                <div class="input-line"></div>
+                <label>Username</label>
+                <small class="error-message" style="color:skyblue ;"></small>
+            </div>
+
+            <div class="input-box">
+                <i class="icon fas fa-envelope"></i>
+                <input type="email" id="email" required>
+                <div class="input-line"></div>
+                <label>Email</label>
+                <small class="error-message "style="color:skyblue ;"></small>
+            </div>
+
+            <div class="input-box">
+                <i class="icon fas fa-lock"></i>
+                <input type="password" id="password" required>
+                <div class="input-line"></div>
+                <label>Password</label>
+                <small class="error-message" style="color:skyblue ;"></small>
+            </div>
+
+            <div class="remember-forget">
+                <label>
+                    <input type="checkbox">
+                    Remember me
+                </label>
+                <a href="#">Forgot password?</a>
+            </div>
+            <a href="#" id="loginLink" class="button">Login</a>
+
+            <div class="register-link">
+                <p>Don't have an account? 
+                    <a href="Register.html" class="button2" style="color: #00f7ff">Register</a>
+                </p>
+            </div>
+
+            <div class="light-effect"></div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault(); 
+
+            const usernameInput = document.getElementById("username");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+
+            const username = usernameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            document.querySelectorAll('.error-message').forEach(msg => msg.textContent = "");
+            let valid = true;
+            if (username === "") {
+                usernameInput.parentElement.querySelector('.error-message').textContent = "الرجاء إدخال اسم المستخدم";
+                valid = false;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === "") {
+                emailInput.parentElement.querySelector('.error-message').textContent = "الرجاء إدخال البريد الإلكتروني";
+                valid = false;
+            } else if (!emailPattern.test(email)) {
+                emailInput.parentElement.querySelector('.error-message').textContent = "بريد إلكتروني غير صحيح";
+                valid = false;
+            }
+
+            if (password === "") {
+                passwordInput.parentElement.querySelector('.error-message').textContent = "الرجاء إدخال كلمة المرور";
+                valid = false;
+            }
+
+            if (valid) {
+                if (
+                    username === "Mahmoud" &&
+                    email === "mahmoudgamal2662005@gmail.com" &&
+                    password === "mahmoud2662005"
+                ) {
+                    window.location.href = "index.html"; 
+                } else {
+                    alert("بيانات الدخول غير صحيحة");
+                }
+            }
+        });
+
+        
+        document.getElementById("loginLink").addEventListener("click", function(e) {
+            e.preventDefault();
+            document.getElementById("loginForm").dispatchEvent(new Event("submit"));
+        });
+    </script>
+</body>
+</html>
